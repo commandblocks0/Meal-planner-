@@ -8,6 +8,7 @@ const historyScreen = document.querySelector(".history-screen")
 const data = JSON.parse(localStorage.getItem("foodData")) || {}
 let selected = null
 let dragState = null
+let filter = ""
 
 if (!data.planned) data.planned = []
 if (!data.foodlist) data.foodlist = []
@@ -152,7 +153,7 @@ function display() {
         clone.addEventListener("dblclick",()=>{
             if (type==1) {
                 const removed = data.planned.splice(index, 1)[0]
-                if (index==0) removed.dates.push(Date.now())
+                removed.dates.push(Date.now())
                 data.foodlist.push(removed)
             } else {
                 const removed = data.foodlist.splice(index, 1)[0]
@@ -200,12 +201,14 @@ function display() {
     
     plannedContainer.innerHTML = ""
     data.planned.forEach((i,index)=>{
-        addItem(i,index,1)
+        if (i.name.toLowerCase().includes(filter))
+            addItem(i,index,1)
     })
     
     foodlistContainer.innerHTML = ""
     data.foodlist.forEach((i,index)=>{
-       addItem(i,index,2) 
+        if (i.name.toLowerCase().includes(filter))
+            addItem(i,index,2) 
     })
 }
 
@@ -338,6 +341,7 @@ let historyDragging = false
 
 historyScreen.addEventListener("touchstart", e => {
     if (historyScreen.querySelector(".date-container").scrollTop === 0) {
+        e.preventDefault()
         historyStartY = e.touches[0].clientY
         historyDragging = true
     }
@@ -345,6 +349,7 @@ historyScreen.addEventListener("touchstart", e => {
 
 window.addEventListener("touchmove", e => {
     if (!historyDragging) return
+    e.preventDefault()
 
     const dy = Math.max(0, e.touches[0].clientY - historyStartY)
     historyScreen.style.transform = `translateY(${dy}px)`
@@ -352,6 +357,7 @@ window.addEventListener("touchmove", e => {
 
 window.addEventListener("touchend", e => {
     if (!historyDragging) return
+    e.preventDefault()
     historyDragging = false
 
     const dy = e.changedTouches[0].clientY - historyStartY
@@ -376,6 +382,17 @@ window.addEventListener("touchend", e => {
             historyScreen.style.transform = "translateY(0)"
         ,100)
     }
+})
+
+document.querySelector(".search-input").addEventListener("input",e=>{
+    filter = e.target.value.toLowerCase()
+    display()
+})
+
+document.querySelector(".search-clear").addEventListener("click",e=>{
+    document.querySelector(".search-input").value = ""
+    filter = ""
+    display()
 })
 
 if ('serviceWorker' in navigator) {
