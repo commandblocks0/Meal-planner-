@@ -254,6 +254,14 @@ document.getElementById("uploadInput").addEventListener("change",async e=>{
     location.reload()
 })
 
+document.querySelector(".down-btn").addEventListener("click",()=>{
+    const el = document.querySelector("main")
+    el.scrollTo({
+        top: el.scrollHeight,
+        behavior: "smooth"
+    })
+})
+
 document.addEventListener("click",e=>{
     if (!contextmenu.contains(e.target) && !historyScreen.contains(e.target)) {
         contextmenu.classList.remove("open")

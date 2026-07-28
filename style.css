@@ -196,46 +196,24 @@ main {
 }
 
 .buttons {
-    position: relative;
+    display: flex;
+    justify-content: space-between;
 }
 
-.upload-btn {
-    position: absolute;
-    left: .5rem;
-    top: 50%;
-    translate: 0 -50%;
+.buttons button {
     border-radius: 50%;
-    aspect-ratio: 1;
     border: none;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+}
+
+.upload-btn, .backup-btn {
     background: #1e1e1e;
 }
 
 .add-btn {
-    border: none;
     background: #07a;
-    color: white;
-    border-radius: 50%;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    margin: 0 auto;
-    
-    svg {
-        width: 2rem;
-        height: 2rem;
-    }
-}
-
-.backup-btn {
-    position: absolute;
-    right: .5rem;
-    top: 50%;
-    translate: 0 -50%;
-    border-radius: 50%;
-    aspect-ratio: 1;
-    border: none;
-    background: #1e1e1e;
 }
 
 .contextmenu {
