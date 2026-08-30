@@ -198,16 +198,22 @@ function display() {
         return (a.name || "").localeCompare(b.name || "")
     })
     save()
+
+    const includes = (a, b) => {
+        return a.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes(
+            b.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        )
+    };
     
     plannedContainer.innerHTML = ""
     data.planned.forEach((i,index)=>{
-        if (i.name.toLowerCase().includes(filter))
+        if (includes(i.name,filter))
             addItem(i,index,1)
     })
     
     foodlistContainer.innerHTML = ""
     data.foodlist.forEach((i,index)=>{
-        if (i.name.toLowerCase().includes(filter))
+        if (includes(i.name,filter))
             addItem(i,index,2) 
     })
 }
