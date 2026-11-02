@@ -293,6 +293,26 @@ document.addEventListener("click",e=>{
                 display()
                 return
             }
+            case "yesterday": {
+                const item = getSelectedItem().item
+                const index = getSelectedItem().index
+
+                const yesterday = new Date()
+                yesterday.setDate(yesterday.getDate() - 1)
+                item.dates.push(yesterday)
+            
+                if (selected.type === 1) {
+                    list.splice(index, 1)
+                    data.foodlist.push(item)
+                }
+            
+                document.getElementById("dateInput").value =
+                    item.dates.length
+                        ? new Date(item.dates.at(-1)).toISOString().split("T")[0]
+                        : ""
+                display()
+                return
+            }
             case "switch": {
                 const index = getSelectedItem().index
                 const fromList = selected.type === 1 ? data.planned : data.foodlist
